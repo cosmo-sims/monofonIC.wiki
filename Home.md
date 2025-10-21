@@ -13,11 +13,6 @@ Before using monofonIC, ensure you have:
 - **Libraries**: FFTW3, GSL (required); HDF5 (strongly recommended)
 - **Parallelization**: OpenMP (for threading); MPI (optional, for distributed runs)
 
-### Required Knowledge
-- Basic command line usage (compiling software, editing files)
-- Understanding of cosmological simulations (initial conditions, N-body codes)
-- Familiarity with configuration files and simulation parameters
-
 ### Recommended Reading
 If you're new to cosmological initial conditions or Lagrangian perturbation theory:
 - See our [Introduction](https://github.com/cosmo-sims/monofonIC/wiki/Introduction) for motivation and features
@@ -38,20 +33,13 @@ You find instructions for building, configuring, and running monofonIC below.
 The following diagram shows the typical workflow for generating initial conditions with monofonIC:
 
 ```mermaid
-graph LR
-    A[Install Dependencies<br/>FFTW3, GSL, HDF5] --> B[Clone Repository<br/>with --recurse-submodules]
+graph TB
+    A[Install Dependencies<br/>FFTW3, GSL, HDF5] --> B[Clone Repository]
     B --> C[Build with CMake<br/>configure compile options]
     C --> D[Edit Configuration File<br/>cosmology, resolution, output]
     D --> E[Run monofonIC<br/>./monofonIC config.conf]
-    E --> F[Initial Conditions Generated<br/>HDF5/Gadget/RAMSES format]
-    F --> G[Run Simulation<br/>SWIFT/Gadget/RAMSES/etc.]
-
-    style A fill:#e1f5ff
-    style F fill:#d4edda
-    style G fill:#fff3cd
+    E --> F[Run Simulation<br/>SWIFT/Gadget/RAMSES/etc.]
 ```
-
-**Color guide**: Blue = Setup, Green = Output ready, Yellow = Next steps
 
 ## Contents of the Manual
 
