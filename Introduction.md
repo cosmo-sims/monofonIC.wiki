@@ -52,86 +52,95 @@ New modules/plugins can be easily added (see how to contribute in CONTRIBUTING.m
 This section provides a technical overview of monofonIC's internal workflow for those interested in understanding the code structure or contributing to development.
 
 ```mermaid
-flowchart TD
+flowchart TB
     Start([monofonIC Started]) --> Init[Initialize MPI/OpenMP/FFTW]
     Init --> ParseConfig[Parse Configuration File]
+
     ParseConfig --> InitPlugins[Initialize Plugins]
+    InitPlugins --> RNG[RNG Plugin<br/>NGENIC/MUSIC1/PANPHASIA]
+    InitPlugins --> TF[Transfer Function<br/>CLASS/CAMB/E-Hu]
+    InitPlugins --> Cosmo[Cosmology Calc<br/>Growth, P(k)]
+    InitPlugins --> Output[Output Plugin<br/>SWIFT/Gadget/etc]
 
-    subgraph plugins[Plugin Initialization]
-        InitPlugins --> RNG[RNG Plugin<br/>NGENIC/MUSIC1/PANPHASIA]
-        InitPlugins --> TF[Transfer Function Plugin<br/>CLASS/CAMB/Eisenstein-Hu]
-        InitPlugins --> Cosmo[Cosmology Calculator<br/>Growth factors, power spectra]
-        InitPlugins --> Output[Output Plugin<br/>SWIFT/Gadget/AREPO/RAMSES]
-    end
+    RNG --> Setup
+    TF --> Setup
+    Cosmo --> Setup
+    Output --> Setup
 
-    plugins --> ReadParams[Read Setup Parameters<br/>GridRes, BoxLength, zstart, LPTorder]
-    ReadParams --> AllocGrids[Allocate FFT Grids<br/>phi, phi2, phi3, A3, wnoise]
-    AllocGrids --> GenNoise[Generate White Noise Field<br/>via RNG Plugin]
+    Setup[Read Parameters & Allocate Grids] --> GenNoise[Generate White Noise]
 
-    GenNoise --> ApplyFix{Mode Fixing<br/>Enabled?}
-    ApplyFix -->|Yes| FixModes[Apply Angulo-Pontzen Fixing<br/>Normalize amplitudes]
+    GenNoise --> ApplyFix{Mode<br/>Fixing?}
+    ApplyFix -->|Yes| FixModes[Normalize<br/>Amplitudes]
     ApplyFix -->|No| ApplyInv
-    FixModes --> ApplyInv{Phase<br/>Inversion?}
-    ApplyInv -->|Yes| InvertPhase[Invert Phases<br/>for paired simulation]
-    ApplyInv -->|No| ComputePhi1
-    InvertPhase --> ComputePhi1
+    FixModes --> ApplyInv{Invert<br/>Phases?}
+    ApplyInv -->|Yes| InvertPhase[Invert for<br/>Paired Sim]
+    ApplyInv -->|No| Phi1
+    InvertPhase --> Phi1
 
-    subgraph lpt[LPT Potential Computation]
-        ComputePhi1[Compute φ⁽¹⁾<br/>= -δ/k² with transfer function]
-        ComputePhi1 --> CheckOrder{LPT Order?}
+    Phi1[Compute φ⁽¹⁾ = -δ/k²] --> CheckOrder{LPT<br/>Order?}
 
-        CheckOrder -->|1LPT| ScaleGrowth
-        CheckOrder -->|2LPT/3LPT| ComputePhi2[Compute φ⁽²⁾]
+    CheckOrder -->|1LPT| Scale
+    CheckOrder -->|≥2LPT| Phi2[Compute φ⁽²⁾]
 
-        ComputePhi2 --> Check3LPT
+    Phi2 --> Check3{3LPT?}
+    Check3 -->|No| Scale
+    Check3 -->|Yes| Phi3[Compute φ⁽³⁾]
+    Phi3 --> A3[Compute A⁽³⁾]
+    A3 --> Scale
 
-        Check3LPT{3LPT?}
-        Check3LPT -->|No| ScaleGrowth
-        Check3LPT -->|Yes| ComputePhi3[Compute φ⁽³⁾<br/>Triple convolutions]
-        ComputePhi3 --> ComputeA3[Compute A3 Transverse Terms<br/>Curl corrections]
-        ComputeA3 --> ScaleGrowth[Scale All Potentials<br/>with Growth Factors D₊ᵃ]
-    end
+    Scale[Scale with<br/>Growth Factors] --> LoopSpecies{For Each<br/>Species}
 
-    ScaleGrowth --> SpeciesLoop{For Each Species<br/>DM, Baryons}
+    LoopSpecies --> OutType{Output<br/>Type?}
 
-    subgraph species[Species Processing Loop]
-        SpeciesLoop --> CheckOutput{Output Type?}
+    OutType -->|Particles/Lag Grid| Displacements[Compute Displacements<br/>x = q + Σ∇φ⁽ⁱ⁾ + ∇×A3]
+    OutType -->|Eulerian PPT| PPT[Compute PPT<br/>ψ, ρ, v fields]
 
-        CheckOutput -->|Particles| CompDisp[Compute Displacements<br/>x = q + ∇φ⁽¹⁾ + ∇φ⁽²⁾ + ∇φ⁽³⁾ + ∇×A3]
-        CheckOutput -->|Lagrangian Grid| CompDisp
-        CheckOutput -->|Eulerian Grid PPT| CompPPT[Compute PPT Fields<br/>ψ evolution, density, velocity]
+    Displacements --> Velocities[Compute Velocities<br/>v = dq/dt]
 
-        CompDisp --> CompVel[Compute Velocities<br/>v = dq/dt with growth rates]
-        CompVel --> CheckBaryons{Baryons +<br/>Vrel?}
-        CheckBaryons -->|Yes| AddVBC[Add Baryon-CDM<br/>Relative Velocity]
-        CheckBaryons -->|No| GenParticles
-        AddVBC --> GenParticles
+    Velocities --> BaryonVrel{Baryon<br/>+Vrel?}
+    BaryonVrel -->|Yes| AddVrel[Add CDM-Baryon<br/>Relative v]
+    BaryonVrel -->|No| ParticleQ
+    AddVrel --> ParticleQ
 
-        GenParticles{Generate<br/>Particles?}
-        GenParticles -->|Yes| CreateLattice[Create Particle Lattice<br/>sc/bcc/fcc/glass]
-        GenParticles -->|No| WriteGrid[Write Grid Data<br/>to Output Plugin]
-        CreateLattice --> SetMasses{Baryons?}
-        SetMasses -->|Yes| VaryMasses[Set Variable Masses<br/>from density field]
-        SetMasses -->|No| WriteParticles
-        VaryMasses --> WriteParticles[Write Particle Data<br/>to Output Plugin]
+    ParticleQ{Make<br/>Particles?}
+    ParticleQ -->|Yes| Lattice[Generate Lattice<br/>sc/bcc/fcc/glass]
+    ParticleQ -->|No| GridOut
 
-        CompPPT --> WritePPT[Write PPT Fields<br/>Eulerian ρ, v]
+    Lattice --> MassQ{Variable<br/>Masses?}
+    MassQ -->|Yes| SetMass[Set from ρ field]
+    MassQ -->|No| WriteP
+    SetMass --> WriteP[Write Particles]
 
-        WriteParticles --> CheckMore{More<br/>Species?}
-        WriteGrid --> CheckMore
-        WritePPT --> CheckMore
-        CheckMore -->|Yes| SpeciesLoop
-    end
+    PPT --> WriteF[Write Fields]
+    GridOut[Write Grid] --> MoreSpecies
+    WriteP --> MoreSpecies
+    WriteF --> MoreSpecies
 
-    CheckMore -->|No| Finalize[Write Power Spectra<br/>Diagnostics]
-    Finalize --> Cleanup[Cleanup & MPI Finalize]
+    MoreSpecies{More<br/>Species?}
+    MoreSpecies -->|Yes| LoopSpecies
+    MoreSpecies -->|No| Finalize
+
+    Finalize[Write Diagnostics<br/>& Power Spectra] --> Cleanup[MPI Finalize<br/>& Cleanup]
     Cleanup --> End([Done])
 
-    style Start fill:#e1f5ff
-    style End fill:#d4edda
-    style lpt fill:#fff3cd
-    style species fill:#f8d7da
-    style plugins fill:#d1ecf1
+    style Start fill:#b3d9ff,stroke:#0066cc,stroke-width:2px
+    style End fill:#b3ffb3,stroke:#00aa00,stroke-width:2px
+    style Phi1 fill:#fff4b3,stroke:#cc9900,stroke-width:2px
+    style Phi2 fill:#fff4b3,stroke:#cc9900,stroke-width:2px
+    style Phi3 fill:#fff4b3,stroke:#cc9900,stroke-width:2px
+    style A3 fill:#fff4b3,stroke:#cc9900,stroke-width:2px
+    style Scale fill:#fff4b3,stroke:#cc9900,stroke-width:2px
+    style RNG fill:#cce5ff,stroke:#0066cc
+    style TF fill:#cce5ff,stroke:#0066cc
+    style Cosmo fill:#cce5ff,stroke:#0066cc
+    style Output fill:#cce5ff,stroke:#0066cc
+    style Displacements fill:#ffd9b3,stroke:#cc6600,stroke-width:2px
+    style Velocities fill:#ffd9b3,stroke:#cc6600,stroke-width:2px
+    style PPT fill:#ffd9b3,stroke:#cc6600,stroke-width:2px
+    style Lattice fill:#ffd9b3,stroke:#cc6600
+    style WriteP fill:#d9f2d9,stroke:#009900
+    style WriteF fill:#d9f2d9,stroke:#009900
+    style GridOut fill:#d9f2d9,stroke:#009900
 ```
 
 ## The future
