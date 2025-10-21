@@ -1,6 +1,4 @@
-# MUSIC2-monofonIC -- for single resolution simulations
-
-**BEWARE: This software package is currently in a beta testing phase! Proceed with caution before using it for large-scale simulations.**
+# monofonIC - MUSIC for single resolution simulations
 
 ## Why a single-resolution version of MUSIC?
 
