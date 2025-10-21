@@ -134,15 +134,15 @@ To actually evolve these initial conditions forward in time, you need a simulati
 ### Customize Your Initial Conditions
 Now that you have the basics working, explore:
 
-- **[Configuration File](https://github.com/cosmo-sims/monofonIC/wiki/ConfigurationFile)** - comprehensive reference of all options
+- **[Configuration File](https://github.com/cosmo-sims/monofonIC/wiki/monofonIC-configuration-files)** - comprehensive reference of all options
 - **[Sample Configuration](https://github.com/cosmo-sims/monofonIC/wiki/SampleConfigurationFile)** - annotated example with explanations
-- **[Output Plugins](https://github.com/cosmo-sims/monofonIC/wiki/OutputPlugins)** - formats for different simulation codes (Gadget, AREPO, RAMSES, HACC)
+- **[Output Plugins](https://github.com/cosmo-sims/monofonIC/wiki/Output-Plugins)** - formats for different simulation codes (Gadget, AREPO, RAMSES, HACC)
 
 ### Learn More
 
 - **[Glossary](https://github.com/cosmo-sims/monofonIC/wiki/Glossary)** - understand technical terms (LPT, transfer functions, etc.)
 - **[Building MUSIC2](https://github.com/cosmo-sims/monofonIC/wiki/BuildingMusic2)** - advanced compile-time options and optimization
-- **[Installing Libraries](https://github.com/cosmo-sims/monofonIC/wiki/InstallingLibraries)** - manual installation of FFTW3, GSL, HDF5
+- **[Installing Libraries](https://github.com/cosmo-sims/monofonIC/wiki/Installing-3rd-party-libraries)** - manual installation of FFTW3, GSL, HDF5
 
 ### Get Help
 

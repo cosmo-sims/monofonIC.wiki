@@ -4,7 +4,7 @@ You can view the compiled in plugins by executing the code without any parameter
 $ ./monofonIC
 ```
 
-This will not create any other output. To actually run the code, you need to specify the configuration file you want to use (and whose contents [are explained here](https://github.com/cosmo-sims/monofonIC/wiki/ConfigurationFile)) by running
+This will not create any other output. To actually run the code, you need to specify the configuration file you want to use (and whose contents [are explained here](https://github.com/cosmo-sims/monofonIC/wiki/monofonIC-configuration-files)) by running
 ```
 $ ./monofonIC ../example.conf
 ```

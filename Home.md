@@ -61,7 +61,7 @@ Start here if you're new to monofonIC:
 
 * **[Quick Start Guide](https://github.com/cosmo-sims/monofonIC/wiki/QuickStart)** -- get up and running in 30 minutes with a working example
 * **[Introduction](https://github.com/cosmo-sims/monofonIC/wiki/Introduction)** -- features, motivation, and scientific background
-* **[Installing Third-Party Libraries](https://github.com/cosmo-sims/monofonIC/wiki/InstallingLibraries)** -- how to install FFTW3, GSL, HDF5 if not already available
+* **[Installing Third-Party Libraries](https://github.com/cosmo-sims/monofonIC/wiki/Installing-3rd-party-libraries)** -- how to install FFTW3, GSL, HDF5 if not already available
 * **[Building MUSIC2](https://github.com/cosmo-sims/monofonIC/wiki/BuildingMusic2)** -- CMake configuration, compile-time options, building the code
 
 ### User Guide
@@ -69,8 +69,8 @@ Start here if you're new to monofonIC:
 Essential documentation for generating initial conditions:
 
 * **[Running MUSIC2](https://github.com/cosmo-sims/monofonIC/wiki/RunningMusic2)** -- how to execute monofonIC and use MPI parallelization
-* **[The Configuration File](https://github.com/cosmo-sims/monofonIC/wiki/ConfigurationFile)** -- complete reference of all configuration options and parameters
-* **[Output Plugins](https://github.com/cosmo-sims/monofonIC/wiki/OutputPlugins)** -- details of output formats for different simulation codes
+* **[The Configuration File](https://github.com/cosmo-sims/monofonIC/wiki/monofonIC-configuration-files)** -- complete reference of all configuration options and parameters
+* **[Output Plugins](https://github.com/cosmo-sims/monofonIC/wiki/Output-Plugins)** -- details of output formats for different simulation codes
 
 ### Reference
 
