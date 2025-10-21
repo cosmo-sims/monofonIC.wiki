@@ -59,7 +59,7 @@ flowchart TB
     ParseConfig --> InitPlugins[Initialize Plugins]
     InitPlugins --> RNG[RNG Plugin<br/>NGENIC/MUSIC1/PANPHASIA]
     InitPlugins --> TF[Transfer Function<br/>CLASS/CAMB/E-Hu]
-    InitPlugins --> Cosmo[Cosmology Calc<br/>Growth, P(k)]
+    InitPlugins --> Cosmo[Cosmology Calc<br/>Growth, Pk]
     InitPlugins --> Output[Output Plugin<br/>SWIFT/Gadget/etc]
 
     RNG --> Setup
