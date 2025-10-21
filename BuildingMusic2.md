@@ -2,7 +2,7 @@
 Clone the git code repository including submodules (currently only CLASS is used as a submodule):
 
 ```
-$ git clone https://<username>@bitbucket.org/ohahn/monofonic.git
+$ git clone https://github.com/cosmo-sims/monofonIC.git
 ```
 
 This will download the code and store everything in a subdirectory `monofonic` in the directory in which you currently are.
@@ -68,7 +68,7 @@ You can view the compiled in plugins by executing the code without any parameter
 $ ./monofonIC
 ```
 
-This will not create any other output. To actually run the code, you need to specify the configuration file you want to use (and whose contents [are explained here](https://bitbucket.org/ohahn/monofonic/wiki/ConfigurationFile)) by running
+This will not create any other output. To actually run the code, you need to specify the configuration file you want to use (and whose contents [are explained here](https://github.com/cosmo-sims/monofonIC/wiki/ConfigurationFile)) by running
 ```
 $ ./monofonIC ../example.conf
 ```
