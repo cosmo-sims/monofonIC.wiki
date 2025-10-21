@@ -84,21 +84,20 @@ flowchart TB
 
     Phi2 --> Check3{3LPT?}
     Check3 -->|No| Scale
-    Check3 -->|Yes| Phi3[Compute φ⁽³⁾]
-    Phi3 --> A3[Compute A⁽³⁾]
-    A3 --> Scale
+    Check3 -->|Yes| Phi3[Compute φ⁽³⁾ and A⁽³⁾]
+    Phi3 --> Scale
 
-    Scale[Scale with<br/>Growth Factors] --> LoopSpecies{For Each<br/>Species}
+    Scale[Scale with Growth Factors<br/> D, E, Fa, Fb, Fc] --> LoopSpecies{For Each<br/>Species}
 
     LoopSpecies --> OutType{Output<br/>Type?}
 
     OutType -->|Particles/Lag Grid| Displacements[Compute Displacements<br/>x = q + Σ∇φ⁽ⁱ⁾ + ∇×A3]
     OutType -->|Eulerian PPT| PPT[Compute PPT<br/>ψ, ρ, v fields]
 
-    Displacements --> Velocities[Compute Velocities<br/>v = dq/dt]
+    Displacements --> Velocities[Compute Velocities<br/>v = dx/dt]
 
     Velocities --> BaryonVrel{Baryon<br/>+Vrel?}
-    BaryonVrel -->|Yes| AddVrel[Add CDM-Baryon<br/>Relative v]
+    BaryonVrel -->|Yes| AddVrel[Add CDM-Baryon<br/>Relative velocity]
     BaryonVrel -->|No| ParticleQ
     AddVrel --> ParticleQ
 
@@ -123,24 +122,7 @@ flowchart TB
     Finalize[Write Diagnostics<br/>& Power Spectra] --> Cleanup[MPI Finalize<br/>& Cleanup]
     Cleanup --> End([Done])
 
-    style Start fill:#b3d9ff,stroke:#0066cc,stroke-width:2px
-    style End fill:#b3ffb3,stroke:#00aa00,stroke-width:2px
-    style Phi1 fill:#fff4b3,stroke:#cc9900,stroke-width:2px
-    style Phi2 fill:#fff4b3,stroke:#cc9900,stroke-width:2px
-    style Phi3 fill:#fff4b3,stroke:#cc9900,stroke-width:2px
-    style A3 fill:#fff4b3,stroke:#cc9900,stroke-width:2px
-    style Scale fill:#fff4b3,stroke:#cc9900,stroke-width:2px
-    style RNG fill:#cce5ff,stroke:#0066cc
-    style TF fill:#cce5ff,stroke:#0066cc
-    style Cosmo fill:#cce5ff,stroke:#0066cc
-    style Output fill:#cce5ff,stroke:#0066cc
-    style Displacements fill:#ffd9b3,stroke:#cc6600,stroke-width:2px
-    style Velocities fill:#ffd9b3,stroke:#cc6600,stroke-width:2px
-    style PPT fill:#ffd9b3,stroke:#cc6600,stroke-width:2px
-    style Lattice fill:#ffd9b3,stroke:#cc6600
-    style WriteP fill:#d9f2d9,stroke:#009900
-    style WriteF fill:#d9f2d9,stroke:#009900
-    style GridOut fill:#d9f2d9,stroke:#009900
+    
 ```
 
 ## The future
