@@ -47,13 +47,92 @@ New modules/plugins can be easily added (see how to contribute in CONTRIBUTING.m
 - primordial non-Gaussianity support: Thomas Montandon, Adrian Gutierrez
 - PANPHASIA2 module: Adrian Jenkins
 
-## Citing in scientific publications or presentations
+## How monofonIC Works Internally
 
-If you use MUSIC2-monofonIC in your scientific work, you are required to acknowledge this by linking to this repository and citing the relevant papers:
+This section provides a technical overview of monofonIC's internal workflow for those interested in understanding the code structure or contributing to development.
 
-- For total matter sims, or 3LPT/PLT related aspects: Michaux et al. 2020 [arXiv:2008.09588](https://arxiv.org/abs/2008.09588)
+```mermaid
+flowchart TD
+    Start([monofonIC Started]) --> Init[Initialize MPI/OpenMP/FFTW]
+    Init --> ParseConfig[Parse Configuration File]
+    ParseConfig --> InitPlugins[Initialize Plugins]
 
-- For baryon+CDM sims, or PPT numerics related aspects: Hahn et al. 2020 [arXiv:2008.09124](https://arxiv.org/abs/2008.09124)
+    subgraph plugins[Plugin Initialization]
+        InitPlugins --> RNG[RNG Plugin<br/>NGENIC/MUSIC1/PANPHASIA]
+        InitPlugins --> TF[Transfer Function Plugin<br/>CLASS/CAMB/Eisenstein-Hu]
+        InitPlugins --> Cosmo[Cosmology Calculator<br/>Growth factors, power spectra]
+        InitPlugins --> Output[Output Plugin<br/>SWIFT/Gadget/AREPO/RAMSES]
+    end
+
+    plugins --> ReadParams[Read Setup Parameters<br/>GridRes, BoxLength, zstart, LPTorder]
+    ReadParams --> AllocGrids[Allocate FFT Grids<br/>phi, phi2, phi3, A3, wnoise]
+    AllocGrids --> GenNoise[Generate White Noise Field<br/>via RNG Plugin]
+
+    GenNoise --> ApplyFix{Mode Fixing<br/>Enabled?}
+    ApplyFix -->|Yes| FixModes[Apply Angulo-Pontzen Fixing<br/>Normalize amplitudes]
+    ApplyFix -->|No| ApplyInv
+    FixModes --> ApplyInv{Phase<br/>Inversion?}
+    ApplyInv -->|Yes| InvertPhase[Invert Phases<br/>for paired simulation]
+    ApplyInv -->|No| ComputePhi1
+    InvertPhase --> ComputePhi1
+
+    subgraph lpt[LPT Potential Computation]
+        ComputePhi1[Compute φ⁽¹⁾<br/>= -δ/k² with transfer function]
+        ComputePhi1 --> CheckOrder{LPT Order?}
+
+        CheckOrder -->|1LPT| ScaleGrowth
+        CheckOrder -->|2LPT/3LPT| ComputePhi2[Compute φ⁽²⁾]
+
+        ComputePhi2 --> Check3LPT
+
+        Check3LPT{3LPT?}
+        Check3LPT -->|No| ScaleGrowth
+        Check3LPT -->|Yes| ComputePhi3[Compute φ⁽³⁾<br/>Triple convolutions]
+        ComputePhi3 --> ComputeA3[Compute A3 Transverse Terms<br/>Curl corrections]
+        ComputeA3 --> ScaleGrowth[Scale All Potentials<br/>with Growth Factors D₊ᵃ]
+    end
+
+    ScaleGrowth --> SpeciesLoop{For Each Species<br/>DM, Baryons}
+
+    subgraph species[Species Processing Loop]
+        SpeciesLoop --> CheckOutput{Output Type?}
+
+        CheckOutput -->|Particles| CompDisp[Compute Displacements<br/>x = q + ∇φ⁽¹⁾ + ∇φ⁽²⁾ + ∇φ⁽³⁾ + ∇×A3]
+        CheckOutput -->|Lagrangian Grid| CompDisp
+        CheckOutput -->|Eulerian Grid PPT| CompPPT[Compute PPT Fields<br/>ψ evolution, density, velocity]
+
+        CompDisp --> CompVel[Compute Velocities<br/>v = dq/dt with growth rates]
+        CompVel --> CheckBaryons{Baryons +<br/>Vrel?}
+        CheckBaryons -->|Yes| AddVBC[Add Baryon-CDM<br/>Relative Velocity]
+        CheckBaryons -->|No| GenParticles
+        AddVBC --> GenParticles
+
+        GenParticles{Generate<br/>Particles?}
+        GenParticles -->|Yes| CreateLattice[Create Particle Lattice<br/>sc/bcc/fcc/glass]
+        GenParticles -->|No| WriteGrid[Write Grid Data<br/>to Output Plugin]
+        CreateLattice --> SetMasses{Baryons?}
+        SetMasses -->|Yes| VaryMasses[Set Variable Masses<br/>from density field]
+        SetMasses -->|No| WriteParticles
+        VaryMasses --> WriteParticles[Write Particle Data<br/>to Output Plugin]
+
+        CompPPT --> WritePPT[Write PPT Fields<br/>Eulerian ρ, v]
+
+        WriteParticles --> CheckMore{More<br/>Species?}
+        WriteGrid --> CheckMore
+        WritePPT --> CheckMore
+        CheckMore -->|Yes| SpeciesLoop
+    end
+
+    CheckMore -->|No| Finalize[Write Power Spectra<br/>Diagnostics]
+    Finalize --> Cleanup[Cleanup & MPI Finalize]
+    Cleanup --> End([Done])
+
+    style Start fill:#e1f5ff
+    style End fill:#d4edda
+    style lpt fill:#fff3cd
+    style species fill:#f8d7da
+    style plugins fill:#d1ecf1
+```
 
 ## The future
 
