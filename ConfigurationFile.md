@@ -42,7 +42,20 @@ Instead of specifying specific cosmological parameters, it is possible to direct
 
 | key  |  description | type |
 | ---------- | ------------ | ---- |
-| ParameterSet | Choose from pre-defined sets of parameters, e.g. `Planck2018EE`, `Planck2018EE+BAO+SN`, default `None' | string |
+| ParameterSet | Choose from pre-defined sets of parameters (see below), or set to `none` to specify parameters manually. Default: `none` | string |
+
+### Available Parameter Sets
+
+monofonIC includes pre-defined cosmological parameter sets from Planck 2018 (see [Planck Legacy Archive](https://wiki.cosmos.esa.int/planck-legacy-archive/images/b/be/Baseline_params_table_2018_68pc.pdf)):
+
+| ParameterSet | Description | Baseline |
+| ------------ | ----------- | -------- |
+| `Planck2018EE` | Planck 2018 baseline using TT,TE,EE+lowE+lensing | 2.17 |
+| `Planck2018EE+BAO` | Planck 2018 baseline + BAO data | 2.18 |
+| `Planck2018EE+SN` | Planck 2018 baseline + Pantheon SN data | 2.19 |
+| `Planck2018EE+BAO+SN` | Planck 2018 baseline + BAO + Pantheon SN | 2.20 |
+
+When using a parameter set, all cosmological parameters (h, Omega_m, Omega_b, n_s, A_s, etc.) are automatically loaded. Individual parameters can still be overridden by specifying them explicitly in the configuration file.
 
 Instead of parameter sets, it is of course always possible to set each parameter individually, set `ParameterSet = none` in this case.
 
@@ -58,8 +71,8 @@ Instead of parameter sets, it is of course always possible to set each parameter
 | k_p | Pivot scale | real |
 | w_0 | Dark energy equation of state parameter | real |
 | w_a | Dark energy time-dependent equation of state parameter | real |
-| fnl | Primordial non-Gaussianity parameter | real |
-| gnl | Primordial non-Gaussianity parameter | real |
+| fnl | Primordial non-Gaussianity parameter (local-type fNL). Sets amplitude of quadratic correction to Gaussian potential. Default: 0.0 | real |
+| gnl | Primordial non-Gaussianity parameter (local-type gNL). Sets amplitude of cubic correction to Gaussian potential. Default: 0.0 | real |
 | N_ur | number of ultra-relativistic (massless) neutrinos | real |
 | m_nu1 | mass of first neutrino species [eV] | real |
 | m_nu2 | mass of second neutrino species [eV] | real |
