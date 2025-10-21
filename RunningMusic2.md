@@ -2,16 +2,17 @@
 
 You can view the compiled in plugins by executing the code without any parameters, i.e. by calling
 ```
-$ ./monofonic
+$ ./monofonIC
 ```
 
 This will not create any other output. To actually run the code, you need to specify the configuration file you want to use (and whose contents [are explained here](https://bitbucket.org/ohahn/monofonic/wiki/ConfigurationFile)) by running
 ```
-$ ./monofonic <name_of_configfile.conf>
+$ ./monofonIC ../example.conf
 ```
 
-If you want to run on a distributed memory machine, you need to execute the code through the batch system or by calling it with `mpi_run`, e.g.
+If you want to run on a distributed memory machine, you need to execute the code through the batch system or by calling it with `mpirun`, e.g.
 ```
-$ mpirun -np 16 ./monofonic <name_of_configfile.conf>
+$ mpirun -np 16 ./monofonIC <path to config file>
 ```
-if you want to run with 16 tasks, e.g. The number of threads per task can be controlled via the config file.
+
+It will then run with 16 tasks times the number of threads per task specified in the config file.

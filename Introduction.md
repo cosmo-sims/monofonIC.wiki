@@ -1,5 +1,7 @@
 # MUSIC2-monofonIC -- for single resolution simulations
 
+**BEWARE: This software package is currently in a beta testing phase! Proceed with caution before using it for large-scale simulations.**
+
 ## Why a single-resolution version of MUSIC?
 
 While the original [MUSIC code](https://bitbucket.org/ohahn/music) was designed to provide initial conditions for zoom initial conditions, which are most important for galaxy formation simulations, it was always limited for applications to large-scale cosmological simulations (mostly by practical means, such as no MPI parallelism, which requires a lot of memory/node to generate ICs). After all, excellent codes for non-zoom ICs existed, such as [Pueblas & Scoccimarro's 2LPT-IC code](https://cosmo.nyu.edu/roman/2LPT/), rendering the need for yet another tool a low priority.
@@ -26,7 +28,7 @@ The current version of monofonIC MUSIC2 has the following features (the list is 
 
 - Multiple Einstein-Boltzmann modules: direct interface with [CLASS](https://lesgourg.github.io/class_public/class.html), file input from CAMB, and fitting formulae (Eisenstein&Hu).
 
-- Multiple output modules for RAMSES, Arepo, Swift, Gadget-2/3/4, and HACC (courtesy M.Buehlmann) via plugins (Nyx should be next). 
+- Multiple output modules for RAMSES, Arepo, SWIFT, and Gadget-2/3, and HACC via plugins. 
 
 - Multiple random number modules (MUSIC1, NGenIC, Panphasia,...) (A new MUSIC2 module is in development)
 
@@ -39,8 +41,22 @@ The current version of monofonIC MUSIC2 has the following features (the list is 
 New modules/plugins can be easily added (see how to contribute in CONTRIBUTING.md file)
 
 
+## Contributors
+
+- HACC file format plugin: Michael Buehlmann
+- primordial non-Gaussianity support: Thomas Montandon, Adrian Gutierrez
+- PANPHASIA2 module: Adrian Jenkins
+
+## Citing in scientific publications or presentations
+
+If you use MUSIC2-monofonIC in your scientific work, you are required to acknowledge this by linking to this repository and citing the relevant papers:
+
+- For total matter sims, or 3LPT/PLT related aspects: Michaux et al. 2020 [arXiv:2008.09588](https://arxiv.org/abs/2008.09588)
+
+- For baryon+CDM sims, or PPT numerics related aspects: Hahn et al. 2020 [arXiv:2008.09124](https://arxiv.org/abs/2008.09124)
+
 ## The future
 
-There will ultimately also be a zoom version of MUSIC2 again, hopefully in 2022, so stay tuned. 
+There will ultimately also be a zoom version of MUSIC2 again, hopefully in 2022, so stay tuned.
 
 **If you want to contribute to the future development of MUSIC2, or are thinking about a possible research project in its context, don't hesitate to get in touch.**
