@@ -57,6 +57,4 @@ If you use MUSIC2-monofonIC in your scientific work, you are required to acknowl
 
 ## The future
 
-There will ultimately also be a zoom version of MUSIC2 again, hopefully in 2022, so stay tuned.
-
 **If you want to contribute to the future development of MUSIC2, or are thinking about a possible research project in its context, don't hesitate to get in touch.**

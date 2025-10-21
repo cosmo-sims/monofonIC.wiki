@@ -16,11 +16,11 @@ The library should be installed for multi-threaded machines to allow highest per
 
 * Open a terminal and expand the gzipped tar archive.
 
-* Run the configure script with the following parameters: .
+* Run the configure script with the following parameters:.
 ```
 $ ./configure --prefix=$HOME/local/ --enable-threads --enable-mpi
 ```
-where '$HOME/local' will install the library into a directory 'local' inside of your home directory. You should set this to a directory that exists and where you are allowed to write files. AAdd '--enable-float' if you want to compile for single precision; omit it if you want to compile for double precision. Omit  '--enable-threads' if you do not want to compile the multi-threaded version of the library.
+where '$HOME/local' will install the library into a directory 'local' inside of your home directory. You should set this to a directory that exists and where you are allowed to write files. Add '--enable-float' if you want to compile for single precision; omit it if you want to compile for double precision.Omit  '--enable-threads' if you do not want to compile the multi-threaded version of the library.
 
 * Compile and install the library
 ```
@@ -34,7 +34,7 @@ MUSIC requires the GNU scientific library (GSL) to compute integrals and generat
 * Download the source code of the library [from the website](http://www.gnu.org/software/gsl/).
 Open a terminal and expand the gzipped tar archive.
 
-* Run the configure script with the following parameters: .
+* Run the configure script with the following parameters:.
 ```
 $ ./configure --prefix=$HOME/local/
 ```

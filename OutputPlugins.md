@@ -80,7 +80,7 @@ This is the SWIFT compatible HDF5 format. Format broadly similar to gadget_hdf5 
 --------------------------
 
 ## The GenericIO plugin
-This is the format for HACC. The GenericIO plugin needs to be enabled during compile-time, see [compile-time options](https://bitbucket.org/ohahn/monofonic/wiki/BuildingMusic2).
+This is the format for HACC. The GenericIO plugin needs to be enabled during compile-time, see [compile-time options](https://github.com/cosmo-sims/monofonIC/wiki/BuildingMusic2).
 The specific options in section [output] are
 
 | key  |  description | type |
