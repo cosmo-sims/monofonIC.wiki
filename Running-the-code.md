@@ -1,4 +1,3 @@
-# Running the code
 
 You can view the compiled in plugins by executing the code without any parameters, i.e. by calling
 ```
