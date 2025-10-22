@@ -49,7 +49,7 @@ Start here if you're new to monofonIC:
 * **[Quick Start Guide](https://github.com/cosmo-sims/monofonIC/wiki/QuickStart)** -- get up and running in 30 minutes with a working example
 * **[Introduction](https://github.com/cosmo-sims/monofonIC/wiki/Introduction)** -- features, motivation, and scientific background
 * **[Installing Third-Party Libraries](https://github.com/cosmo-sims/monofonIC/wiki/Installing-3rd-party-libraries)** -- how to install FFTW3, GSL, HDF5 if not already available
-* **[Building MUSIC2](https://github.com/cosmo-sims/monofonIC/wiki/BuildingMusic2)** -- CMake configuration, compile-time options, building the code
+* **[Building the code](https://github.com/cosmo-sims/monofonIC/wiki/Building-the-software)** -- CMake configuration, compile-time options, building the code
 
 ### User Guide
 
