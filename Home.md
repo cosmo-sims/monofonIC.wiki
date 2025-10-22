@@ -34,11 +34,10 @@ The following diagram shows the typical workflow for generating initial conditio
 
 ```mermaid
 graph TB
-    A[Install Dependencies<br/>FFTW3, GSL, HDF5] --> B[Clone Repository]
-    B --> C[Build with CMake<br/>configure compile options]
-    C --> D[Edit Configuration File<br/>cosmology, resolution, output]
-    D --> E[Run monofonIC<br/>./monofonIC config.conf]
-    E --> F[Run Simulation<br/>SWIFT/Gadget/RAMSES/etc.]
+    A[Build with CMake<br/>configure compile options]
+    A --> B[Edit Configuration File<br/>cosmology, resolution, output]
+    B --> C[Run monofonIC<br/>./monofonIC config.conf]
+    C --> D[Run Simulation<br/>SWIFT/Gadget/RAMSES/etc.]
 ```
 
 ## Contents of the Manual
