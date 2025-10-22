@@ -50,7 +50,7 @@ Start here if you're new to monofonIC:
 * **[Introduction](https://github.com/cosmo-sims/monofonIC/wiki/Introduction)** -- features, motivation, and scientific background
 * **[Installing Third-Party Libraries](https://github.com/cosmo-sims/monofonIC/wiki/Installing-3rd-party-libraries)** -- how to install FFTW3, GSL, HDF5 if not already available
 * **[Building the code](https://github.com/cosmo-sims/monofonIC/wiki/Building-the-software)** -- CMake configuration, compile-time options, building the code
-* **[Running the code](https://github.com/cosmo-sims/monofonIC/wiki/Running-the-code) -- how to execute monofonIC and use MPI parallelization
+* **[Running the code](https://github.com/cosmo-sims/monofonIC/wiki/Running-the-code)** -- how to execute monofonIC and use MPI parallelization
 
 ### User Guide
 
